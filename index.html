@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKA | Brand Strategy & Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Chart Container Utilities */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #78716c; 
+            border-radius: 4px;
+        }
+
+        /* Interactive Element Styles */
+        .brand-card {
+            transition: all 0.3s ease;
+        }
+        .brand-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item.active {
+            border-bottom: 2px solid #57534e;
+            font-weight: 600;
+        }
+
+        /* CREATIVE FRAME STYLES */
+        .frame-gallery {
+            position: relative;
+            background: #fff;
+            padding: 1.5rem; /* The "Mat" effect */
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .frame-gallery:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+        
+        .frame-cinematic {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        
+        .frame-polaroid {
+            background: #fff;
+            padding: 12px 12px 40px 12px; /* Bottom padding for text space */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: rotate(2deg);
+            transition: all 0.4s ease;
+        }
+        .frame-polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .img-hover-zoom {
+            transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .group:hover .img-hover-zoom {
+            transform: scale(1.1);
+        }
+
+        /* MOCKUP STYLES */
+        .mockup-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Placeholder Styling for Mockups */
+        .mockup-logo-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px dashed rgba(0,0,0,0.2);
+            background: rgba(255,255,255,0.3);
+            color: rgba(0,0,0,0.5);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 1rem;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            backdrop-filter: blur(2px);
+        }
+
+        .mockup-tote .mockup-logo-placeholder { transform: translate(-50%, -50%) rotate(-2deg); }
+        .mockup-tag .mockup-logo-placeholder { top: 45%; }
+        .mockup-shirt .mockup-logo-placeholder { top: 35%; left: 70%; transform: translate(-50%, -50%) scale(0.8); }
+
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-stone-200 selection:text-stone-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-stone-50/90 backdrop-blur-sm border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    
+                    <!-- INSERT LOGO HERE (Navbar) -->
+                    <div class="h-10 px-4 bg-stone-200 border border-dashed border-stone-400 text-stone-500 text-xs flex items-center rounded">
+                        LOGO HERE
+                    </div>
+
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('strategy')" class="nav-item text-stone-600 hover:text-stone-900 px-3 py-2 text-sm font-medium transition-colors">Strategy</button>
+                    <button onclick="scrollToSection('values')" class="nav-item text-stone-600 hover:text-stone-900 px-3 py-2 text-sm font-medium transition-colors">Values</button>
+                    <button onclick="scrollToSection('models')" class="nav-item text-stone-600 hover:text-stone-900 px-3 py-2 text-sm font-medium transition-colors">Persona</button>
+                    <button onclick="scrollToSection('mockups')" class="nav-item text-stone-600 hover:text-stone-900 px-3 py-2 text-sm font-medium transition-colors">Showroom</button>
+                    <button onclick="scrollToSection('visuals')" class="nav-item text-stone-600 hover:text-stone-900 px-3 py-2 text-sm font-medium transition-colors">Identity</button>
+                </div>
+                <button class="md:hidden p-2 text-stone-600">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24">
+
+        <!-- Hero Section -->
+        <section id="hero" class="text-center space-y-8 animate-fade-in pt-10">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-stone-200 text-stone-700 text-sm font-medium tracking-wide mb-4">
+                Contemporary Streetwear Strategy
+            </div>
+            <h1 class="text-5xl md:text-8xl font-bold tracking-tighter text-stone-900 leading-tight">
+                Your Mark.<br>
+                <span class="text-stone-500 italic">Your Identity.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-xl text-stone-600 leading-relaxed">
+                Marka is a contemporary streetwear brand blending minimalist European design with sustainable, ethically produced materials.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-12">
+                <div class="p-6 bg-white border border-stone-200 rounded-xl shadow-sm hover:border-stone-400 transition-colors">
+                    <h3 class="text-lg font-bold text-stone-900 mb-2">The Insight</h3>
+                    <p class="text-stone-600 text-sm">Gen Z craves clothes that reflect their values but is tired of "boring" sustainable basics.</p>
+                </div>
+                <div class="p-6 bg-stone-900 text-stone-50 rounded-xl shadow-md transform scale-105">
+                    <h3 class="text-lg font-bold mb-2">The Proposition</h3>
+                    <p class="text-stone-300 text-sm">Timeless minimalism + ethical production. Purposeful Minimalism.</p>
+                </div>
+                <div class="p-6 bg-white border border-stone-200 rounded-xl shadow-sm hover:border-stone-400 transition-colors">
+                    <h3 class="text-lg font-bold text-stone-900 mb-2">The Audience</h3>
+                    <p class="text-stone-600 text-sm">18–30 Urban Creatives. They buy less, but buy better.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market & Consumer Insight Section -->
+        <section id="strategy" class="scroll-mt-24">
+            <div class="mb-8 border-b border-stone-200 pb-4">
+                <h2 class="text-3xl font-bold text-stone-900 mb-2">Strategic Landscape</h2>
+                <p class="text-stone-600 max-w-3xl">Visualizing the target audience drivers and competitive positioning.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Consumer Chart -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-stone-800">The Conscious Consumer</h3>
+                        <span class="text-xs font-mono text-stone-400">GEN Z PSYCHOGRAPHICS</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="consumerChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Competitor Chart -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-stone-800">Competitive Positioning</h3>
+                        <span class="text-xs font-mono text-stone-400">MARKET GAP</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="competitorChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Benefits Interaction -->
+        <section id="values" class="scroll-mt-24 bg-stone-100 rounded-3xl p-8 md:p-12">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">The Value Exchange</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto">
+                    Toggle between the tangible <strong>Rational</strong> benefits and the intangible <strong>Emotional</strong> connections.
+                </p>
+                
+                <div class="flex justify-center gap-4 mt-6">
+                    <button id="btn-rational" class="px-6 py-2 rounded-full bg-stone-800 text-white font-medium shadow-lg transition-all" onclick="updateBenefits('rational')">Rational (Logic)</button>
+                    <button id="btn-emotional" class="px-6 py-2 rounded-full bg-white text-stone-600 border border-stone-300 font-medium hover:bg-stone-50 transition-all" onclick="updateBenefits('emotional')">Emotional (Feeling)</button>
+                </div>
+            </div>
+
+            <div id="benefits-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Content injected via JS -->
+            </div>
+        </section>
+        
+        <!-- Brand Persona (CREATIVE FRAMES + FIXED IMAGES) -->
+        <section id="models" class="scroll-mt-24">
+             <div class="mb-12 flex flex-col md:flex-row justify-between items-end border-b border-stone-200 pb-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-stone-900 mb-2">Visual Narrative</h2>
+                    <p class="text-stone-600 max-w-xl">
+                        A curated look at the "Marka" aesthetic. Candid, authentic, and grounded in the core color story.
+                    </p>
+                </div>
+                <div class="hidden md:block text-stone-400 font-mono text-xs mb-2 tracking-widest">COLLECTION 01 / EARTH & CONCRETE</div>
+            </div>
+
+            <!-- Creative Asymmetrical Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                
+                <!-- 1. The "Gallery Portrait" (Large Left) - Palette: Sand/Beige -->
+                <div class="col-span-12 md:col-span-5 group">
+                    <div class="frame-gallery h-full">
+                        <div class="overflow-hidden h-[500px] w-full relative bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Minimalist Beige Fashion" 
+                                 class="img-hover-zoom w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0"
+                                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-stone-400 text-sm\'>Image Unavailable</div>'">
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="font-bold text-lg text-stone-800">The Minimalist</span>
+                            <span class="text-xs font-mono text-stone-400">REF: SAND_01</span>
+                        </div>
+                        <p class="text-sm text-stone-500 mt-1">Effortless layering in organic sand tones.</p>
+                    </div>
+                </div>
+
+                <!-- Right Column Stack -->
+                <div class="col-span-12 md:col-span-7 flex flex-col gap-8">
+                    
+                    <!-- 2. The "Cinematic Wide" (Top Right) - Palette: Urban/Black/Olive -->
+                    <div class="frame-cinematic h-[300px] w-full group relative shadow-md bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1523396870124-b5a0a38d75dc?auto=format&fit=crop&q=80&w=1000" 
+                             alt="Urban Street Texture" 
+                             class="img-hover-zoom w-full h-full object-cover"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-stone-400 text-sm\'>Image Unavailable</div>'">
+                        <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black/70 to-transparent w-full">
+                            <h3 class="text-white text-2xl font-bold">Urban Utility</h3>
+                            <p class="text-stone-300 text-sm">Engineered for the city.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. The "Polaroid Detail" (Bottom Right) - Palette: Texture/Clean -->
+                    <div class="flex justify-end md:-mt-12 md:mr-12 relative z-20">
+                        <div class="frame-polaroid w-64 md:w-72">
+                            <div class="aspect-square bg-stone-100 overflow-hidden mb-2">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=600" 
+                                     alt="Clean Texture Detail" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-stone-400 text-sm\'>Image Unavailable</div>'">
+                            </div>
+                            <div class="text-center font-mono text-xs text-stone-500 tracking-widest pt-2">
+                                // CLEAN_CUT
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Showroom / Mockups -->
+        <section id="mockups" class="scroll-mt-24">
+            <div class="mb-10 text-center">
+                <span class="text-xs font-mono text-stone-400 uppercase tracking-widest">Digital Showroom</span>
+                <h2 class="text-3xl font-bold text-stone-900 mt-2">Application & Touchpoints</h2>
+                <p class="text-stone-600 mt-2">How the visual identity lives on sustainable materials.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tote Bag Mockup -->
+                <div class="group cursor-pointer">
+                    <div class="mockup-container mockup-tote bg-stone-100 rounded-2xl overflow-hidden shadow-sm aspect-square relative">
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=1000&auto=format&fit=crop" alt="Canvas Tote" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- INSERT LOGO HERE (Tote) -->
+                        <div class="mockup-logo-placeholder">LOGO</div>
+
+                    </div>
+                    <p class="text-center mt-3 text-sm font-medium text-stone-600">Organic Cotton Tote</p>
+                </div>
+
+                <!-- Tag Mockup -->
+                <div class="group cursor-pointer">
+                    <div class="mockup-container mockup-tag bg-stone-100 rounded-2xl overflow-hidden shadow-sm aspect-square relative">
+                        <img src="https://images.unsplash.com/photo-1555529733-0e670560f7e1?q=80&w=1000&auto=format&fit=crop" alt="Hang Tag" class="w-full h-full object-cover grayscale opacity-80 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- INSERT LOGO HERE (Tag) -->
+                        <div class="mockup-logo-placeholder">LOGO</div>
+
+                        <p class="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs font-mono text-stone-800 tracking-widest opacity-70">EST. 2025</p>
+                    </div>
+                    <p class="text-center mt-3 text-sm font-medium text-stone-600">Recycled Kraft Tag</p>
+                </div>
+
+                <!-- T-Shirt Mockup -->
+                <div class="group cursor-pointer">
+                    <div class="mockup-container mockup-shirt bg-stone-100 rounded-2xl overflow-hidden shadow-sm aspect-square relative">
+                        <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=1000&auto=format&fit=crop" alt="White Tee" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- INSERT LOGO HERE (Shirt) -->
+                        <div class="mockup-logo-placeholder">LOGO</div>
+
+                    </div>
+                    <p class="text-center mt-3 text-sm font-medium text-stone-600">Heavyweight Oversized Tee</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visual Identity Section -->
+        <section id="visuals" class="scroll-mt-24">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Visual Identity System</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    The visual language of Marka is built on "Purposeful Minimalism".
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Color Palette -->
+                <div class="md:col-span-4 space-y-6">
+                    <h3 class="text-lg font-bold text-stone-800 border-b border-stone-200 pb-2">Primary Palette</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 group cursor-pointer" onclick="changeTheme('stone')">
+                            <div class="w-16 h-16 rounded-lg bg-[#F5F5F0] border border-stone-300 shadow-sm group-hover:scale-105 transition-transform"></div>
+                            <div>
+                                <p class="font-bold text-stone-900">Off-White</p>
+                                <p class="text-xs text-stone-500">Base</p>
+                                <p class="text-xs font-mono text-stone-400">#F5F5F0</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group cursor-pointer" onclick="changeTheme('olive')">
+                            <div class="w-16 h-16 rounded-lg bg-[#556B2F] shadow-sm group-hover:scale-105 transition-transform"></div>
+                            <div>
+                                <p class="font-bold text-stone-900">Olive</p>
+                                <p class="text-xs text-stone-500">Accent</p>
+                                <p class="text-xs font-mono text-stone-400">#556B2F</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group cursor-pointer" onclick="changeTheme('sand')">
+                            <div class="w-16 h-16 rounded-lg bg-[#D2B48C] shadow-sm group-hover:scale-105 transition-transform"></div>
+                            <div>
+                                <p class="font-bold text-stone-900">Sand Beige</p>
+                                <p class="text-xs text-stone-500">Secondary</p>
+                                <p class="text-xs font-mono text-stone-400">#D2B48C</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group cursor-pointer" onclick="changeTheme('black')">
+                            <div class="w-16 h-16 rounded-lg bg-[#1C1917] shadow-sm group-hover:scale-105 transition-transform"></div>
+                            <div>
+                                <p class="font-bold text-stone-900">Warm Black</p>
+                                <p class="text-xs text-stone-500">Text</p>
+                                <p class="text-xs font-mono text-stone-400">#1C1917</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logo Concept Board -->
+                <div id="logo-board" class="md:col-span-8 bg-white border border-stone-200 rounded-2xl p-8 relative overflow-hidden">
+                    
+                    <h3 class="text-lg font-bold text-stone-800 mb-8 relative z-10">Logo Architecture</h3>
+                    
+                    <div class="space-y-12 relative z-10">
+                        <!-- Primary Logo Image (Clean, No Extra CSS) -->
+                        <div class="flex flex-col items-center justify-center space-y-4 border border-dashed border-stone-300 p-12 rounded-lg bg-stone-50/80 backdrop-blur-sm relative">
+                            
+                            <!-- INSERT LOGO HERE (Main Strategy Board) -->
+                            <!-- Recommended: w-full max-w-lg h-auto object-contain -->
+                            <div class="w-full max-w-lg h-32 border-2 border-dashed border-stone-300 flex items-center justify-center text-stone-400 text-sm font-bold bg-stone-50">
+                                INSERT MAIN LOGO HERE
+                            </div>
+
+                            <p class="text-xs text-stone-500 uppercase tracking-widest pt-4">Primary Wordmark + Symbol</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-stone-900 text-stone-50 p-6 rounded-lg text-center">
+                                <h4 class="font-bold mb-2 text-sm uppercase tracking-wider text-stone-400">On Dark</h4>
+                                <div class="flex justify-center py-4">
+                                     <!-- INSERT WHITE LOGO HERE -->
+                                     <div class="w-32 h-10 border border-dashed border-stone-600 flex items-center justify-center text-xs text-stone-500">LOGO</div>
+                                </div>
+                            </div>
+                            <div class="bg-[#D2B48C] text-stone-900 p-6 rounded-lg text-center">
+                                <h4 class="font-bold mb-2 text-sm uppercase tracking-wider text-stone-800">On Warm</h4>
+                                <div class="flex justify-center py-4">
+                                     <!-- INSERT DARK LOGO HERE -->
+                                     <div class="w-32 h-10 border border-dashed border-stone-700 flex items-center justify-center text-xs text-stone-800">LOGO</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-stone-200 py-12 text-center">
+            <div class="flex justify-center mb-6">
+                 <!-- INSERT LOGO HERE (Footer) -->
+                 <div class="w-24 h-8 bg-stone-100 border border-dashed border-stone-300 text-stone-400 text-[10px] flex items-center justify-center">LOGO</div>
+            </div>
+            <p class="text-stone-500 font-medium">MARKA &copy; 2025</p>
+            <p class="text-stone-400 text-sm mt-2">Your Mark. Your Identity.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Data Store
+        const benefitsData = {
+            rational: [
+                { title: "Supply Chain", text: "100% traceable supply chain with certified organic fabrics.", icon: "♻️" },
+                { title: "Production", text: "Carbon-neutral packaging and fair-trade sourcing.", icon: "🏭" },
+                { title: "Design", text: "Limited drops to avoid overproduction and waste.", icon: "📉" }
+            ],
+            emotional: [
+                { title: "Identity", text: "Pride from supporting sustainable, ethical fashion.", icon: "✨" },
+                { title: "Confidence", text: "Feeling aligned with one's personal values.", icon: "💪" },
+                { title: "Belonging", text: "Being part of a conscious, creative community.", icon: "🤝" }
+            ]
+        };
+
+        const competitorData = [
+            { name: 'Marka', x: 8, y: 9, r: 15, color: '#556B2F' }, 
+            { name: 'Patagonia', x: 2, y: 10, r: 20, color: '#334155' }, 
+            { name: 'Everlane', x: 4, y: 7, r: 18, color: '#94a3b8' }, 
+            { name: 'Pangaia', x: 7, y: 8, r: 25, color: '#e2e8f0' }, 
+            { name: 'Fast Fashion', x: 9, y: 1, r: 30, color: '#fca5a5' }
+        ];
+
+        // --- Chart Initialization ---
+
+        // 1. Consumer Psychographics (Radar)
+        const ctxConsumer = document.getElementById('consumerChart').getContext('2d');
+        const consumerChart = new Chart(ctxConsumer, {
+            type: 'radar',
+            data: {
+                labels: ['Sustainability', 'Individuality', 'Price Sensitivity', 'Brand Loyalty', 'Trend Following', 'Quality Focus'],
+                datasets: [{
+                    label: 'Target Audience (Gen Z)',
+                    data: [9, 9, 7, 5, 6, 8],
+                    fill: true,
+                    backgroundColor: 'rgba(85, 107, 47, 0.2)', // Olive transparent
+                    borderColor: '#556B2F',
+                    pointBackgroundColor: '#556B2F',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#556B2F'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e5e5e5' },
+                        grid: { color: '#e5e5e5' },
+                        pointLabels: {
+                            font: { family: "'Space Grotesk', sans-serif", size: 12 }
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 2. Market Matrix (Bubble/Scatter)
+        const ctxCompetitor = document.getElementById('competitorChart').getContext('2d');
+        const competitorChart = new Chart(ctxCompetitor, {
+            type: 'bubble',
+            data: {
+                datasets: competitorData.map(c => ({
+                    label: c.name,
+                    data: [{ x: c.x, y: c.y, r: c.r }],
+                    backgroundColor: c.color,
+                    borderColor: c.name === 'Marka' ? '#1C1917' : 'transparent',
+                    borderWidth: c.name === 'Marka' ? 2 : 0
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Design Focus (Basic → Fashion Forward)' },
+                        min: 0, max: 10,
+                        grid: { display: false }
+                    },
+                    y: {
+                        title: { display: true, text: 'Sustainability Commitment' },
+                        min: 0, max: 12,
+                        grid: { color: '#f5f5f4' }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label;
+                            }
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: { boxWidth: 10, usePointStyle: true }
+                    }
+                }
+            }
+        });
+
+        // --- Interaction Logic ---
+
+        // Benefits Toggle
+        function updateBenefits(type) {
+            const grid = document.getElementById('benefits-grid');
+            const btnRational = document.getElementById('btn-rational');
+            const btnEmotional = document.getElementById('btn-emotional');
+            
+            // Button Styles
+            if(type === 'rational') {
+                btnRational.className = "px-6 py-2 rounded-full bg-stone-800 text-white font-medium shadow-lg transition-all";
+                btnEmotional.className = "px-6 py-2 rounded-full bg-white text-stone-600 border border-stone-300 font-medium hover:bg-stone-50 transition-all";
+            } else {
+                btnEmotional.className = "px-6 py-2 rounded-full bg-stone-800 text-white font-medium shadow-lg transition-all";
+                btnRational.className = "px-6 py-2 rounded-full bg-white text-stone-600 border border-stone-300 font-medium hover:bg-stone-50 transition-all";
+            }
+
+            // Content Injection
+            grid.innerHTML = benefitsData[type].map(item => `
+                <div class="brand-card bg-white p-6 rounded-xl border border-stone-100 shadow-sm animate-fade-in">
+                    <div class="text-3xl mb-4">${item.icon}</div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-2">${item.title}</h3>
+                    <p class="text-stone-600 leading-relaxed">${item.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // Theme Switcher
+        function changeTheme(color) {
+            let newColor;
+            if(color === 'olive') newColor = '#556B2F';
+            if(color === 'sand') newColor = '#D2B48C';
+            if(color === 'black') newColor = '#1C1917';
+            if(color === 'stone') newColor = '#a8a29e';
+
+            if(newColor) {
+                // Update Radar Chart
+                consumerChart.data.datasets[0].borderColor = newColor;
+                consumerChart.data.datasets[0].pointBackgroundColor = newColor;
+                consumerChart.data.datasets[0].backgroundColor = color === 'olive' ? 'rgba(85, 107, 47, 0.2)' : newColor + '33'; // add opacity
+                consumerChart.update();
+
+                // Update SVG Icons
+                document.querySelectorAll('svg').forEach(el => {
+                   if(el.classList.contains('text-stone-400') || el.classList.contains('text-stone-900') || el.classList.contains('text-stone-800')) {
+                       // Only update the ones that are part of the theme, not specific images
+                       if(!el.closest('.logo-architecture') && !el.closest('.mockup-logo-placeholder')) {
+                           el.style.color = newColor;
+                       }
+                   }
+                });
+            }
+        }
+
+        // Navigation Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBenefits('rational'); // Load initial state
+        });
+
+    </script>
+</body>
+</html>
